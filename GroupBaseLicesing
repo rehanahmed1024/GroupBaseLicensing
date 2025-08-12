@@ -1,0 +1,21 @@
+<#
+Step-by-step: PowerShell / Microsoft Graph (automation)
+If you want to script this or operate at scale, use the Microsoft Graph PowerShell module / Graph API.
+
+Example (Microsoft Graph PowerShell snippet — replace IDs with your tenant values): #>
+
+# connect to Graph (consent the needed scopes)
+Connect-MgGraph -Scopes "Group.ReadWrite.All","Directory.ReadWrite.All","User.Read.All"
+
+# assign a license to a group
+$groupId = "11111111-1111-1111-1111-111111111111"
+$params = @{
+  AddLicenses = @(
+    @{ SkuId = "22222222-2222-2222-2222-222222222222" }  # your SKU GUID
+  )
+  RemoveLicenses = @()  # empty if no removals
+}
+Set-MgGroupLicense -GroupId $groupId -BodyParameter $params
+
+# check assigned licenses on the group
+Get-MgGroup -GroupId $groupId -Property AssignedLicenses
